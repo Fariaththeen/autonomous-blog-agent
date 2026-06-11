@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #fcfaff;
+  --foreground: #1a1325;
+  --primary: 139, 92, 246;
+  --secondary: 196, 181, 253;
+  --transition-speed: 0.3s;
+}
+
+.dark {
+  --background: #0d0b14;
+  --foreground: #f5f3f7;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-Outfit: var(--font-outfit), sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease, border-color var(--transition-speed) ease;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0.2);
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, 0.4);
+}
+
+/* Premium Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(0.98); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 3s ease-in-out infinite;
+}
+
+/* Glassmorphism Classes */
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.dark .glass {
+  background: rgba(17, 24, 39, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.mesh-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 520px;
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(139, 92, 246, 0.08) 0px, transparent 60%),
+    radial-gradient(at 100% 0%, rgba(167, 139, 250, 0.06) 0px, transparent 65%),
+    radial-gradient(at 50% 0%, rgba(139, 92, 246, 0.04) 0px, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.dark .mesh-bg {
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(139, 92, 246, 0.1) 0px, transparent 60%),
+    radial-gradient(at 100% 0%, rgba(167, 139, 250, 0.08) 0px, transparent 65%),
+    radial-gradient(at 50% 0%, rgba(139, 92, 246, 0.06) 0px, transparent 50%);
+}
+
+.figma-bg-band {
+  position: absolute;
+  top: 400px;
+  left: 0;
+  right: 0;
+  height: 320px;
+  background: linear-gradient(175deg, rgba(237, 233, 254, 0.45) 0%, rgba(245, 243, 255, 0.3) 100%);
+  transform: skewY(-6deg);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.dark .figma-bg-band {
+  background: linear-gradient(175deg, rgba(139, 92, 246, 0.03) 0%, rgba(167, 139, 250, 0.01) 100%);
+}

@@ -1,0 +1,32 @@
+# Python virtual environments and caches
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+
+# Local databases and secrets
+*.db
+*.db-journal
+*.sqlite3
+.env
+.env.local
+.env.*.local
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Frontend build directories and dependencies
+blog-platform/node_modules/
+blog-platform/.next/
+blog-platform/out/
+blog-platform/build/
+blog-platform/.turbo/
